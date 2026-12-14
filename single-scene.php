@@ -22,18 +22,18 @@ $categories    = get_the_terms( get_the_ID(), 'scene_category' );
 $tags          = get_the_terms( get_the_ID(), 'scene_tag' );
 ?>
 
-<article class="single-scene" itemscope itemtype="https://schema.org/VideoObject">
+<article class="single-scene">
     <div class="container">
         <?php get_template_part( 'template-parts/breadcrumbs' ); ?>
 
         <header class="single-scene__header">
-            <h1 class="single-scene__title" itemprop="name"><?php the_title(); ?></h1>
+            <h1 class="single-scene__title"><?php the_title(); ?></h1>
 
             <div class="single-scene__meta">
                 <?php if ( $duration ) : ?>
                     <span class="meta-item meta-duration">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        <span itemprop="duration" content="<?php echo esc_attr( hotboys_duration_to_iso8601( $duration ) ); ?>"><?php echo esc_html( $duration ); ?></span>
+                        <span><?php echo esc_html( $duration ); ?></span>
                     </span>
                 <?php endif; ?>
 
@@ -42,7 +42,7 @@ $tags          = get_the_terms( get_the_ID(), 'scene_tag' );
                 <?php endif; ?>
 
                 <?php if ( $release_date ) : ?>
-                    <time class="meta-item meta-date" datetime="<?php echo esc_attr( $release_date ); ?>" itemprop="uploadDate">
+                    <time class="meta-item meta-date" datetime="<?php echo esc_attr( $release_date ); ?>">
                         <?php echo esc_html( date_i18n( 'd \d\e F \d\e Y', strtotime( $release_date ) ) ); ?>
                     </time>
                 <?php endif; ?>
@@ -60,7 +60,6 @@ $tags          = get_the_terms( get_the_ID(), 'scene_tag' );
                         <?php the_post_thumbnail( 'scene-large', array(
                             'class'    => 'single-scene__img',
                             'alt'      => get_the_title(),
-                            'itemprop' => 'thumbnailUrl',
                         ) ); ?>
                         <a href="<?php echo esc_url( $scene_cta_url ); ?>" target="_blank" rel="noopener" class="scene-thumbnail__play" aria-label="Assistir cena completa">
                             <svg width="80" height="80" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="#fff" stroke-width="3" opacity=".9"/><polygon points="33,24 58,40 33,56" fill="#fff"/></svg>
@@ -94,11 +93,11 @@ $tags          = get_the_terms( get_the_ID(), 'scene_tag' );
 
             <div class="single-scene__details">
                 <?php if ( get_the_content() ) : ?>
-                    <div class="scene-description" itemprop="description">
+                    <div class="scene-description">
                         <?php the_content(); ?>
                     </div>
                 <?php elseif ( has_excerpt() ) : ?>
-                    <div class="scene-description" itemprop="description">
+                    <div class="scene-description">
                         <?php the_excerpt(); ?>
                     </div>
                 <?php endif; ?>
@@ -116,8 +115,8 @@ $tags          = get_the_terms( get_the_ID(), 'scene_tag' );
                                             'alt'     => $actor->post_title,
                                         ) ); ?>
                                     <?php endif; ?>
-                                    <span itemprop="actor" itemscope itemtype="https://schema.org/Person">
-                                        <span itemprop="name"><?php echo esc_html( $actor->post_title ); ?></span>
+                                    <span>
+                                        <span><?php echo esc_html( $actor->post_title ); ?></span>
                                     </span>
                                 </a>
                             <?php endforeach; ?>

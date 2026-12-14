@@ -10,7 +10,7 @@ $quality      = get_post_meta( get_the_ID(), '_scene_quality', true );
 $release_date = get_post_meta( get_the_ID(), '_scene_release_date', true );
 ?>
 
-<article class="scene-card" itemscope itemtype="https://schema.org/VideoObject">
+<article class="scene-card">
     <a href="<?php the_permalink(); ?>" class="scene-card__link" title="<?php the_title_attribute(); ?>">
         <div class="scene-card__thumb">
             <?php if ( has_post_thumbnail() ) : ?>
@@ -18,7 +18,6 @@ $release_date = get_post_meta( get_the_ID(), '_scene_release_date', true );
                     'class'    => 'scene-card__img',
                     'loading'  => 'lazy',
                     'alt'      => get_the_title(),
-                    'itemprop' => 'thumbnailUrl',
                     'width'    => 400,
                     'height'   => 225,
                     'decoding' => 'async',
@@ -28,7 +27,7 @@ $release_date = get_post_meta( get_the_ID(), '_scene_release_date', true );
             <?php endif; ?>
 
             <?php if ( $duration ) : ?>
-                <span class="scene-card__duration" itemprop="duration" content="<?php echo esc_attr( hotboys_duration_to_iso8601( $duration ) ); ?>">
+                <span class="scene-card__duration">
                     <?php echo esc_html( $duration ); ?>
                 </span>
             <?php endif; ?>
@@ -44,7 +43,7 @@ $release_date = get_post_meta( get_the_ID(), '_scene_release_date', true );
         </div>
 
         <div class="scene-card__info">
-            <h3 class="scene-card__title" itemprop="name"><?php the_title(); ?></h3>
+            <h3 class="scene-card__title"><?php the_title(); ?></h3>
 
             <?php
             $actor_names = hotboys_get_actor_names();
@@ -54,7 +53,7 @@ $release_date = get_post_meta( get_the_ID(), '_scene_release_date', true );
             <?php endif; ?>
 
             <?php if ( $release_date ) : ?>
-                <time class="scene-card__date" datetime="<?php echo esc_attr( $release_date ); ?>" itemprop="uploadDate">
+                <time class="scene-card__date" datetime="<?php echo esc_attr( $release_date ); ?>">
                     <?php echo esc_html( date_i18n( 'd/m/Y', strtotime( $release_date ) ) ); ?>
                 </time>
             <?php endif; ?>
