@@ -112,11 +112,22 @@ function hotboys_schema_video_object() {
     $categories   = get_the_terms( $post_id, 'scene_category' );
     $tags         = get_the_terms( $post_id, 'scene_tag' );
 
+    // Sem trailer a pagina nao tem video (so o link pro HotBoys), e o Google
+    // reprova VideoObject sem contentUrl/embedUrl. Nesse caso nao marca como video.
+    if ( ! $trailer_url ) {
+        return array();
+    }
+
+    $description = hotboys_get_seo_description( $post_id );
+    if ( '' === $description ) {
+        $description = get_the_title();
+    }
+
     $schema = array(
         '@context'         => 'https://schema.org',
         '@type'            => 'VideoObject',
         'name'             => get_the_title(),
-        'description'      => hotboys_get_seo_description( $post_id ),
+        'description'      => $description,
         'url'              => get_permalink(),
         'isFamilyFriendly' => false,
         'inLanguage'       => 'pt-BR',
@@ -135,12 +146,9 @@ function hotboys_schema_video_object() {
         );
     }
 
-    // Data de upload
-    if ( $release_date ) {
-        $schema['uploadDate'] = $release_date;
-    } else {
-        $schema['uploadDate'] = get_the_date( 'Y-m-d' );
-    }
+    // Data de upload: ISO 8601 com fuso horario (o Google exige o fuso)
+    $upload = $release_date ? date_create( $release_date, wp_timezone() ) : false;
+    $schema['uploadDate'] = $upload ? $upload->format( 'c' ) : get_the_date( 'c' );
 
     // Duracao ISO 8601
     if ( $duration ) {
@@ -258,7 +266,7 @@ function hotboys_schema_person() {
         $schema['performerIn'] = array();
         foreach ( $scenes->posts as $scene ) {
             $schema['performerIn'][] = array(
-                '@type' => 'VideoObject',
+                '@type' => 'CreativeWork',
                 'name'  => $scene->post_title,
                 'url'   => get_permalink( $scene->ID ),
             );
